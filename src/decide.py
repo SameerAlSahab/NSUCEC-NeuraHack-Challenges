@@ -40,7 +40,7 @@ def decide(t):
     elif parcel and not parcel_genuine: label = 4
     elif parcel and parcel_fee and not f['parcel_ok']: label = 4
     elif job and not referral: label = 3
-    elif promo and not f['txn'] and not f['warn_ctx'] and not has(r'\bdue\b|শেষ তারিখ|\breminder\b', t): label = 5
+    elif (promo or f.get('promo_wide')) and not f['txn'] and not f['warn_ctx'] and not has(r'\bdue\b|শেষ তারিখ|\breminder\b', t): label = 5
     else: label = 0
     return label, f
 

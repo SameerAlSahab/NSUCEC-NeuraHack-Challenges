@@ -10,6 +10,7 @@ from sklearn.metrics import f1_score
 from pipeline import clean_text, URL_RE, PHONE_RE
 from norm import normalize, base
 from corrupt import corrupt
+from gen_data import generate
 from heldout_eval import HELDOUT
 from paths import DATA_DIR, MODELS_DIR, data_file, model_file
 
@@ -45,6 +46,10 @@ def build_training_df(sample_path, seed=1, n_aug=30):
         for i, r in s.iterrows():
             for k in range(n_aug):
                 rows.append((f's_{i}', r.text if k < 2 else corrupt(r.text, rng), int(r.label), int(r.action), str(r.techniques)))
+    for gi, (g_text, g_lab, g_tech, g_act) in enumerate(generate(seed=2026)):
+        rows.append((f'g_{gi}', g_text, g_lab, g_act, g_tech))
+        for _ in range(2):
+            rows.append((f'g_{gi}', corrupt(g_text, rng), g_lab, g_act, g_tech))
     return pd.DataFrame(rows, columns=['grp', 'text', 'rl', 'ra', 'rt'])
 
 

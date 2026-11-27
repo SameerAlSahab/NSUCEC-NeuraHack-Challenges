@@ -29,6 +29,15 @@
 3. **Intent-Aware Rules (`src/rules.py`, `src/decide.py`)**: Clause-level credential request detection with negation handling, KYC/account-suspension URL phishing detection, mistaken-transfer detection, prize/lottery, job/visa/investment, parcel/customs vs genuine delivery separation, scam warning/group-chat suppression, and priority-ordered label, `T1`–`T6` technique, and `0`–`5` action prediction.
 4. **Sparse ML Fallback & Calibration (`src/train_ml.py`, `src/calib_eval.py`, `src/predict.py`)**: Word (1–2) + char_wb (2–5) TF-IDF with `SGDClassifier(loss='log_loss')` trained on `sample.csv` + authored examples + `corrupt.py` augmentations, evaluated with `GroupKFold(5)` grouped by source message ID to prevent leakage across augmented variants, and calibrated via `LogisticRegression(C=3)` for Brier score optimization.
 
+## v2 changes
+- Added a generalised marketing-spam rule (`promo_wide` in `src/rules.py`, used in `src/decide.py`) with guards for transactional, personal-chat, notice and risk signals; recovers promo spam outside the earlier closed phrase list.
+- Added a task-scam rule (`complete N tasks`, task + commission/refund) to the job/investment detector.
+- Checked on `sample.csv` (rules only: macro-F1 0.934 -> 1.000), on the 160-row clean held-out set (1.000, no regression) and on the corrupted benchmark (0.961 -> 0.963). The sample was visible while writing the rules, so the sample figure is optimistic. No test.csv data was used.
+
+- Inference (`sw` in the final cell): when the rules say legitimate but the TF-IDF model predicts promotional spam with probability >= 0.9, the model's label is used. This is a model prediction; no test text is used for training and no test predictions are edited or pasted.
+
+- Extra training data: `src/gen_data.py` (also embedded in `notebook.ipynb`, section 3b) is a team-authored, seeded (2026) compositional generator of labelled English/Banglish/Bangla examples (about 10.6k base messages, each with 2 corrupted copies). No external data, models or APIs; no test text is read.
+
 ## How to Run
 ### Option A: Reproducible Notebook (Recommended for Verification)
 1. Place competition files at `./data/sample.csv` and `./data/test.csv`.

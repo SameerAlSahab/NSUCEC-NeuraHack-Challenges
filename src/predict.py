@@ -44,7 +44,7 @@ def confidence(agree, pf, switched, oov, conv, calib=None, mx=None, is_def=None)
         }
         X = np.column_stack([feat_map[k] for k in calib['features']])
         z = np.clip(calib['intercept'] + X @ np.asarray(calib['coef'], float), -30.0, 30.0)
-        return np.clip(1.0 / (1.0 + np.exp(-z)), 0.05, 0.98)
+        return np.clip(1.0 / (1.0 + np.exp(-z)), 0.05, 0.95)
     base = np.where(agree, 0.93 + 0.03 * (pf - 0.5) - 0.20 * oov - 0.02 * conv, 0.55 + 0.20 * pf - 0.10 * oov)
     base = np.where(switched, 0.55 + 0.20 * pf, base)
     return np.clip(base, 0.05, 0.96)
