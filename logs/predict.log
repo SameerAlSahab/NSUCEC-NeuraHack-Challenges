@@ -1,0 +1,13 @@
+processed 50000 rows in 17.0s (2942 rows/s) switched 55 agree 0.995
+processed 50000 rows in 16.8s (2970 rows/s) switched 64 agree 0.995
+processed 50000 rows in 16.1s (3113 rows/s) switched 43 agree 0.995
+processed 50000 rows in 16.7s (2987 rows/s) switched 43 agree 0.995
+processed 50000 rows in 16.9s (2954 rows/s) switched 44 agree 0.996
+processed 50000 rows in 16.5s (3026 rows/s) switched 38 agree 0.996
+processed 50000 rows in 17.5s (2859 rows/s) switched 46 agree 0.995
+processed 50000 rows in 17.0s (2936 rows/s) switched 48 agree 0.995
+processed 50000 rows in 17.4s (2879 rows/s) switched 52 agree 0.995
+processed 50000 rows in 16.8s (2971 rows/s) switched 54 agree 0.995
+submission valid: 500000 rows
+wrote /home/claude/scamshield/submission.csv
+{0: 0.329, 1: 0.222, 2: 0.083, 3: 0.088, 4: 0.092, 5: 0.186} mean conf 0.928
